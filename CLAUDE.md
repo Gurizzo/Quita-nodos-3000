@@ -20,6 +20,7 @@ Con XML inventados en una carpeta de prueba (nada de datos reales):
 - `Quita nodos 3000/Iconos/`: ícono de la app y de los botones; se generan desde `assets/icono.svg` con `assets/generar-icono.py`.
 
 ## Decisiones
+- La rama `codigo-sin-ia-legacy` guarda el código original de 2022, hecho sin IA (commit 498f812). No se toca; el README la enlaza.
 - `UseWindowsForms` en el `.csproj` (además de `UseWPF`) por el `FolderBrowserDialog`. El `OpenFolderDialog` nativo de WPF necesita .NET 8: no se subió de framework.
 - Los `MessageBox` van calificados como `System.Windows.MessageBox` para no chocar con el de WinForms.
 
