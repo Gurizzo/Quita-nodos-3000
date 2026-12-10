@@ -1,4 +1,4 @@
-"""Genera "Quita nodos 3000/Iconos/icono.ico" (16, 32, 48 y 256 px) e icono.png (32 px)
+"""Genera "assets/icono.ico" (16, 32, 48 y 256 px) e icono.png (32 px)
 a partir de assets/icono.svg.
 
 Solo usa herramientas libres: Chrome o Edge en modo headless para dibujar el SVG,
@@ -16,9 +16,9 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 SVG = RAIZ / "assets" / "icono.svg"
-ICO = RAIZ / "Quita nodos 3000" / "Iconos" / "icono.ico"
+ICO = RAIZ / "assets" / "icono.ico"
 PNG = ICO.with_suffix(".png")
-LADO_PNG = 32  # imagen de los botones para elegir carpeta
+LADO_PNG = 32  # ícono chico de la ventana
 TAMANIOS = [16, 32, 48, 256]
 NAVEGADORES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",

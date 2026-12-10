@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuitaNodos3000.App/QuitaNodos3000.App.csproj" />
+    <Project Path="src/QuitaNodos3000.Nucleo/QuitaNodos3000.Nucleo.csproj" />
+    <Project Path="src/QuitaNodos3000.Servicio/QuitaNodos3000.Servicio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QuitaNodos3000.Pruebas/QuitaNodos3000.Pruebas.csproj" />
+  </Folder>
+</Solution>

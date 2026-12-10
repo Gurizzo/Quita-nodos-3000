@@ -66,3 +66,6 @@
 *.gif binary
 *.png binary
 *.ico binary
+
+# Scripts de PowerShell con fin de línea de Windows
+*.ps1 text eol=crlf
