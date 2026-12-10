@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ícono de Quita-nodos-3000: diseño propio (10/12/2026), dibujado a mano.
+     Una carpeta con la etiqueta "</>" de XML y un círculo rojo con un menos: "sacar nodos de los XML de una carpeta".
+     Se convierte a "Quita nodos 3000/Iconos/icono.ico" y "icono.png" con assets/generar-icono.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- solapa de atrás de la carpeta -->
+  <path d="M16 60 a14 14 0 0 1 14 -14 H92 L114 70 H218 a14 14 0 0 1 14 14 V200 H16 Z"
+        fill="#1f6fb2" stroke="#123f66" stroke-width="8" stroke-linejoin="round"/>
+  <!-- frente de la carpeta -->
+  <path d="M16 96 a12 12 0 0 1 12 -12 H228 a12 12 0 0 1 12 12 L232 206 a14 14 0 0 1 -14 13 H38 a14 14 0 0 1 -14 -13 Z"
+        fill="#3d9be0" stroke="#123f66" stroke-width="8" stroke-linejoin="round"/>
+  <!-- etiqueta XML "</>" -->
+  <path d="M66 112 L38 142 L66 172 M136 112 L164 142 L136 172" fill="none" stroke="#ffffff" stroke-width="16"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M110 106 L92 178" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <!-- círculo rojo con un menos: quitar -->
+  <circle cx="196" cy="196" r="50" fill="#d6362a" stroke="#ffffff" stroke-width="10"/>
+  <path d="M172 196 H220" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+</svg>

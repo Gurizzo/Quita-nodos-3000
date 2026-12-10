@@ -6,14 +6,15 @@
     <RootNamespace>Quita_nodos_3000</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Iconos\icono.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Iconos\blue_download_alt_folder_12391.png" />
+    <None Remove="Iconos\icono.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Iconos\blue_download_alt_folder_12391.png">
+    <Resource Include="Iconos\icono.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
