@@ -22,13 +22,13 @@
         <TextBox x:Name="xpathtxt" HorizontalAlignment="Left" Margin="253,197,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="179" Grid.Column="3"/>
         <Button x:Name="btnInicial" Click="btnInicial_Click" HorizontalAlignment="Left" Margin="602,45,0,0" VerticalAlignment="Top" Background="{x:Null}" Height="26" Width="29" Grid.Column="3">
             <StackPanel>
-                <Image Source="/Iconos/blue_download_alt_folder_12391.png" Width="20" Height="20" />
+                <Image Source="/Iconos/icono.png" Width="20" Height="20" />
             </StackPanel>
 
         </Button>
         <Button x:Name="btnFinal" HorizontalAlignment="Left" Margin="602,89,0,0" VerticalAlignment="Top" Background="{x:Null}" Height="26" Width="29" Click="btnFinal_Click" Grid.Column="3">
             <StackPanel Orientation="Horizontal">
-                <Image Source="/Iconos/blue_download_alt_folder_12391.png" Width="20" Height="20" />
+                <Image Source="/Iconos/icono.png" Width="20" Height="20" />
             </StackPanel>
 
         </Button>
