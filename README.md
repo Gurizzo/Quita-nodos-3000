@@ -1,74 +1,96 @@
 # Quita nodos 3000
 
-App de escritorio para Windows que **quita nodos de muchos XML a la vez**. Se elige una carpeta de entrada, se cargan una o más expresiones XPath y la app recorre todos los `.xml` de la carpeta, les borra cada nodo que coincida (todas las veces que aparezca) y guarda el resultado en una carpeta de salida. Los archivos originales no se tocan.
+App de escritorio para Windows que **quita nodos de muchos XML a la vez**. Cada **perfil** une una carpeta de entrada, una de salida y una lista de nodos a quitar (expresiones XPath). Un **servicio de Windows** vigila las carpetas y procesa cada XML apenas llega (o cada tantos minutos), y los nodos se pueden elegir con casillas a partir de un **XML de ejemplo**. Los archivos originales no se tocan.
 
-La hice el 13/03/2022, en un solo día, para resolver ese trabajo repetitivo con una herramienta propia en vez de editar cada XML a mano. Salió como versión alfa ([release 0.1.0](https://github.com/Gurizzo/Quita-nodos-3000/releases/tag/0.1.0)), con la idea de mejorar después el diseño y sumarle funciones.
+La primera versión la hice el 13/03/2022, en un solo día, para resolver ese trabajo repetitivo con una herramienta propia en vez de editar cada XML a mano. Salió como versión alfa ([release 0.1.0](https://github.com/Gurizzo/Quita-nodos-3000/releases/tag/0.1.0)), con la idea de mejorar después el diseño y sumarle funciones. La versión 2.0 es esa mejora.
 
 ## Demo
-Las dos versiones haciendo lo mismo: carpeta de prueba con XML inventados, dos XPath (`//notaInterna` y `/pedido/direccion`) y **Ejecutar**.
 
 ### Sin IA
-El código original de 2022 ([rama `codigo-sin-ia-legacy`](https://github.com/Gurizzo/Quita-nodos-3000/tree/codigo-sin-ia-legacy)).
+El código original de 2022 ([rama `codigo-sin-ia-legacy`](https://github.com/Gurizzo/Quita-nodos-3000/tree/codigo-sin-ia-legacy)): carpeta de prueba con XML inventados, dos XPath (`//notaInterna` y `/pedido/direccion`) y **Ejecutar**.
 
 ![Demo de la versión sin IA](docs/demo-sin-ia.gif)
 
 Descarga: [QuitaNodos3000-sin-ia.zip](https://github.com/Gurizzo/Quita-nodos-3000/releases/download/sin-ia/QuitaNodos3000-sin-ia.zip) (Release [Versión original (sin IA)](https://github.com/Gurizzo/Quita-nodos-3000/releases/tag/sin-ia)).
 
-### Con IA
-La versión actual de `master`, con ícono propio y la compilación arreglada.
+### Con IA (versión 2.0)
+Se crea el perfil «Facturas», se carga un XML de ejemplo y se marcan los nodos a quitar; al guardar, el servicio (ya instalado) empieza a vigilar la carpeta y procesa solo las dos facturas que llegan. Datos inventados.
 
 ![Demo de la versión con IA](docs/demo.gif)
 
-Descarga: [QuitaNodos3000-v1.0.0.zip](https://github.com/Gurizzo/Quita-nodos-3000/releases/download/v1.0.0/QuitaNodos3000-v1.0.0.zip) (Release [v1.0.0](https://github.com/Gurizzo/Quita-nodos-3000/releases/tag/v1.0.0)).
+Descarga: [QuitaNodos3000-v2.0.0.zip](https://github.com/Gurizzo/Quita-nodos-3000/releases/download/v2.0.0/QuitaNodos3000-v2.0.0.zip) (Release [v2.0.0](https://github.com/Gurizzo/Quita-nodos-3000/releases/tag/v2.0.0)). Se descomprime y se abre `QuitaNodos3000.exe`; no hace falta instalar .NET.
 
-Los dos `.zip` traen un `.exe` autocontenido para Windows de 64 bits: se descomprime y se abre, sin instalar .NET.
+## Qué hace
+- **Perfiles**: varios a la vez, cada uno con nombre, carpeta de entrada, carpeta de salida, nodos a quitar, activo sí/no y cuándo procesar.
+- **Servicio de Windows** (uno solo para todos los perfiles):
+  - *Apenas llega un archivo* (lo recomendado): usa `FileSystemWatcher`, espera a que el archivo termine de escribirse y reintenta si otro programa lo tiene bloqueado.
+  - *Cada N minutos*: revisa la carpeta cada tanto, por si en esa carpeta los avisos de Windows no son confiables (por ejemplo, algunas carpetas de red).
+  - Al arrancar procesa lo que llegó mientras estaba apagado, y recarga la configuración sola cuando se guarda un cambio en la app.
+  - Se instala, desinstala, inicia y detiene desde la app (Windows pide permiso con UAC).
+- **Elegir nodos desde un XML de ejemplo**: muestra el árbol de nodos y atributos, con cuántas veces aparece cada uno y un valor de muestra; cada casilla marcada se guarda como XPath en el perfil. También se puede escribir un XPath a mano.
+- **Procesar ahora**: procesa la carpeta de un perfil en el momento, como hacía la versión 1.
+- **Registro de actividad**: qué archivo se procesó, cuántos nodos se quitaron y los errores, visible en la app.
+- **Migración**: si junto al `.exe` está el `configuracion.xml` de la versión 1, se convierte en un primer perfil (desactivado, para revisarlo).
 
 ## Temas que trabaja
-- **WPF y XAML**: ventana armada con `Grid`, `TextBox`, `ListBox` y botones con imagen; eventos en el code-behind (`MainWindow.xaml`, `MainWindow.xaml.cs`).
-- **XML con `XmlDocument` y XPath**: carga de cada archivo, búsqueda con `SelectSingleNode` y borrado con `ParentNode.RemoveChild`, repitiendo hasta que no quede ningún nodo que coincida (`Servicios.QuitarNodos`).
-- **Recorrido de carpetas y archivos**: `Directory.GetFiles(carpeta, "*.xml")` y guardado con un nombre único (`Guid`) para no pisar nada (`Servicios.cs`).
-- **Serialización XML**: la configuración (carpetas y lista de XPath) se guarda y se carga con `XmlSerializer` y atributos `[XmlRoot]` / `[XmlElement]` (`Configuracion.cs`).
-- **Diálogos**: `FolderBrowserDialog` de Windows Forms dentro de una app WPF para elegir carpetas, y `MessageBox` para avisos y errores (`MainWindow.xaml.cs`).
-- **Manejo de errores**: `try/catch` en cada acción, mostrando el mensaje en pantalla en lugar de cerrar la app.
+- **Servicio de Windows con .NET** (Worker Service y `UseWindowsService`): un `BackgroundService` que arranca un vigilante por perfil activo y los recarga cuando cambia `perfiles.json` (`src/QuitaNodos3000.Servicio`, `CoordinadorDePerfiles.cs`).
+- **`FileSystemWatcher` robusto**: espera a que el archivo deje de cambiar, prueba abrirlo en modo exclusivo antes de leerlo, recrea el vigilante si se desborda el búfer y hace barridos de seguridad (`VigilanteDePerfil.cs`, `EsperaDeArchivo.cs`).
+- **XML y XPath**: `SelectNodes` para quitar elementos y atributos, carga segura sin DTD ni entidades externas, y escritura a un temporal que después se renombra para no dejar archivos a medias (`QuitadorDeNodos.cs`).
+- **Árbol de un XML**: junta los elementos repetidos por camino y genera el XPath de cada uno, con `local-name()` cuando hay espacios de nombres (`ArbolXml.cs`).
+- **WPF moderno con [WPF-UI](https://github.com/lepoco/wpfui)**: ventana Fluent (Mica, tema claro u oscuro según Windows), tarjetas, `TreeView` con casillas, enlaces de datos con `INotifyPropertyChanged` (`src/QuitaNodos3000.App`).
+- **Permisos de Windows**: la app corre como usuario común y se vuelve a abrir con UAC solo para instalar o controlar el servicio con `sc.exe` y `ServiceController`; da permisos a la carpeta de datos compartida (`ServicioWindows.cs`).
+- **Configuración compartida en JSON** con `System.Text.Json` en `%ProgramData%`, con escritura atómica (`AlmacenConfiguracion.cs`).
+- **Pruebas unitarias con MSTest** y **CI con GitHub Actions** (compilación y pruebas en cada push y PR).
 
 ## Stack
-- C# con WPF, .NET 6 (`net6.0-windows`), con Windows Forms habilitado solo para el diálogo de carpetas.
-- Sin dependencias externas: solo la biblioteca estándar de .NET (`System.Xml`).
+- C# y .NET 10: app WPF (`net10.0-windows`), servicio Worker (`net10.0-windows`) y librería compartida (`net10.0`).
+- [WPF-UI](https://github.com/lepoco/wpfui) 4.3 (MIT) para el diseño.
+- `Microsoft.Extensions.Hosting.WindowsServices` y `System.ServiceProcess.ServiceController` (MIT, de Microsoft).
+- MSTest 4 para las pruebas.
 
 ## Estructura
 ```
-Quita nodos 3000.sln
-Quita nodos 3000/
-  MainWindow.xaml(.cs)   ventana y eventos de los botones
-  Servicios.cs           QuitarNodos: la lógica que recorre los XML y quita los nodos
-  Configuracion.cs       guarda y carga configuracion.xml junto al ejecutable
-  Iconos/                ícono de la app y de los botones
-assets/
-  icono.svg              dibujo original del ícono
-  generar-icono.py       genera Iconos/icono.ico e icono.png desde el SVG
+QuitaNodos3000.slnx
+src/
+  QuitaNodos3000.Nucleo/      lógica compartida
+    QuitadorDeNodos.cs        quita los nodos de un XML y guarda el resultado
+    ProcesadorDePerfil.cs     procesa la carpeta de un perfil (todo o solo lo pendiente)
+    VigilanteDePerfil.cs      vigila una carpeta (al llegar un archivo o cada N minutos)
+    CoordinadorDePerfiles.cs  un vigilante por perfil activo; recarga al cambiar la configuración
+    ArbolXml.cs               árbol de nodos de un XML de ejemplo, con el XPath de cada uno
+    Perfil.cs, AlmacenConfiguracion.cs, RutasApp.cs, Registro.cs, MigradorConfiguracionVieja.cs
+  QuitaNodos3000.Servicio/    el servicio de Windows
+  QuitaNodos3000.App/         la app WPF (MainWindow, ServicioWindows, Vistas)
+tests/
+  QuitaNodos3000.Pruebas/     pruebas unitarias (MSTest)
+assets/                       ícono (icono.svg, icono.ico, icono.png y el script que los genera)
+publicar.ps1                  publica la app y el servicio juntos en dist\
 ```
 
-## Compilar
-Necesita Windows y el SDK de .NET 6 o más nuevo; para correrla hace falta el runtime de escritorio de .NET 6.
+Datos en `C:\ProgramData\QuitaNodos3000\`: `perfiles.json` (la configuración) y `registro\actividad.log` (rota al pasar de 2 MB).
+
+## Compilar y probar
+Necesita Windows y el SDK de .NET 10.
 
 ```
-dotnet build -c Release
+dotnet build QuitaNodos3000.slnx -c Release
+dotnet test QuitaNodos3000.slnx -c Release
 ```
 
-El ejecutable queda en `Quita nodos 3000/bin/Release/net6.0-windows/`. Para armar el `.exe` autocontenido de los Releases:
+Para usarla hay que publicar la app y el servicio juntos (la app busca el servicio en la subcarpeta `servicio`):
 
 ```
-dotnet publish "Quita nodos 3000/Quita nodos 3000.csproj" -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publicar
+.\publicar.ps1                      # dist\, necesita el runtime de escritorio de .NET 10
+.\publicar.ps1 -Autocontenido -Zip  # dist\ con .NET incluido, más el .zip del Release
 ```
-
-También se puede bajar ya compilada (ver **Demo**): descomprimir el `.zip` en una carpeta y abrir el `.exe` (es portable, no se instala).
 
 ## Cómo se usa
-1. En **Localizacion inicial**, elegir con el botón de carpeta (o escribir) la carpeta con los XML.
-2. En **Localizacion final**, la carpeta donde se van a guardar los resultados.
-3. Escribir una expresión XPath y apretar **Agregar xpath**. Se pueden cargar varias; **Eliminar seleccion** saca la marcada.
-4. Apretar **Ejecutar**. Por cada XML de entrada aparece uno nuevo en la carpeta final, sin los nodos indicados.
-5. **Guardar** recuerda las carpetas y los XPath para la próxima vez.
+1. Abrir `QuitaNodos3000.exe` y apretar **Nuevo** para crear un perfil.
+2. Ponerle nombre y elegir la carpeta de **entrada** (donde llegan los XML) y la de **salida** (donde quedan sin los nodos, con el mismo nombre).
+3. Elegir los nodos a quitar: **Cargar XML de ejemplo…** y marcar casillas, o escribir un XPath y **Agregar**.
+4. Elegir cuándo procesar: **apenas llega un archivo** o **cada N minutos**.
+5. **Guardar**. Con **Procesar ahora** se procesa la carpeta en el momento, sin el servicio.
+6. Para que se procese solo, **Instalar** el servicio (Windows pide permiso). Queda en marcha y arranca con Windows; se puede detener o desinstalar desde la misma app.
 
 Ejemplo: con el XPath `//notaInterna`, este archivo
 
@@ -82,7 +104,7 @@ Ejemplo: con el XPath `//notaInterna`, este archivo
 </pedido>
 ```
 
-queda así en la carpeta final:
+queda así en la carpeta de salida:
 
 ```xml
 <pedido>
@@ -95,18 +117,14 @@ queda así en la carpeta final:
 </pedido>
 ```
 
-Para armar expresiones XPath sirve un generador como https://www.easycodeforall.com/generate-xpath.html.
-
 ## Limitaciones
-- Solo lee los `.xml` de la carpeta elegida, no los de sus subcarpetas.
-- Los archivos de salida se llaman con un GUID, no con el nombre original.
-- Si un XPath está mal escrito o un XML está roto, la tarea se corta con un mensaje de error y los archivos que ya se procesaron quedan en la salida.
-- Si se cancela el diálogo de carpeta, el campo queda vacío.
-- La configuración se guarda junto al ejecutable, así que necesita permiso de escritura en esa carpeta.
-- Apunta a .NET 6, que ya no tiene soporte de Microsoft.
-- El diseño de la ventana es de tamaño fijo y básico (era una versión alfa).
+- Solo lee los `.xml` de la carpeta de entrada, no los de sus subcarpetas.
+- El archivo de salida se llama igual que el de entrada y, si ya existe, se reemplaza. (La versión 1 usaba un nombre GUID; ahora se conserva el nombre para saber qué archivos ya se procesaron.)
+- El elemento raíz no se puede quitar: el resultado dejaría de ser un XML.
+- El servicio corre como LocalSystem: puede leer cualquier carpeta local, pero las carpetas de red que piden usuario pueden no ser accesibles.
+- En los barridos, un archivo reemplazado por otro con fecha de modificación anterior a su resultado no se vuelve a procesar; en el modo «apenas llega un archivo» sí se procesa al llegar.
 
 ## Código original (sin IA)
 El código tal como lo escribí en 2022, sin ayuda de IA, está en la rama [`codigo-sin-ia-legacy`](https://github.com/Gurizzo/Quita-nodos-3000/tree/codigo-sin-ia-legacy).
 
-Desde el 10/12/2026, con ayuda de IA, se cambió el ícono de terceros por uno propio (`assets/icono.svg`), se arregló la compilación agregando `UseWindowsForms` al proyecto y se documentó el repo (este README y `CLAUDE.md`). La lógica de la app no cambió.
+Desde el 10/12/2026, con ayuda de IA: primero se cambió el ícono de terceros por uno propio, se arregló la compilación y se documentó el repo (v1.0.0, misma ventana de 2022). Después se rehízo como versión 2.0 en .NET 10: diseño nuevo con WPF-UI, perfiles, servicio de Windows, selector de nodos desde un XML de ejemplo, pruebas unitarias y CI.
