@@ -26,6 +26,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -35,7 +36,32 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <Grid Grid.Row="1" Margin="16,4,16,16">
+        <!-- Aviso de versión nueva: no bloquea y solo aparece si hay un Release más nuevo -->
+        <ui:Card x:Name="avisoVersion" Grid.Row="1" Margin="16,4,16,8" Padding="14,10" Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Symbol="ArrowCircleUp24" FontSize="22" VerticalAlignment="Center"
+                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="tituloVersion" FontWeight="SemiBold" TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock x:Name="detalleVersion" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+                <ui:Button x:Name="botonDescargarVersion" Grid.Column="2" Content="Descargar" Appearance="Primary"
+                           Icon="{ui:SymbolIcon Open24}" ToolTip="Abre la página de la versión en el navegador"
+                           Click="DescargarVersion_Click" />
+                <ui:Button x:Name="botonAhoraNo" Grid.Column="3" Margin="8,0,0,0" Content="Ahora no"
+                           ToolTip="No volver a avisar de esta versión" Click="AhoraNo_Click" />
+            </Grid>
+        </ui:Card>
+
+        <Grid Grid.Row="2" Margin="16,4,16,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="300" />
                 <ColumnDefinition Width="16" />

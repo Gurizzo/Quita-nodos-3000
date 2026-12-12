@@ -31,6 +31,12 @@ Descarga: [QuitaNodos3000-v2.0.0.zip](https://github.com/Gurizzo/Quita-nodos-300
 - **Procesar ahora**: procesa la carpeta de un perfil en el momento, como hacía la versión 1.
 - **Registro de actividad**: qué archivo se procesó, cuántos nodos se quitaron y los errores, visible en la app.
 - **Migración**: si junto al `.exe` está el `configuracion.xml` de la versión 1, se convierte en un primer perfil (desactivado, para revisarlo).
+- **Aviso de versión nueva** (en las versiones posteriores a la 2.0.0): si hay un Release más nuevo, la ventana muestra un aviso con **Descargar** (abre la página del Release en el navegador) y **Ahora no** (no vuelve a avisar de esa versión). Nunca descarga ni instala nada sola.
+
+## Privacidad
+- Los XML, las carpetas y los perfiles no salen de la PC.
+- Lo único que la app consulta por Internet es `https://api.github.com/repos/Gurizzo/Quita-nodos-3000/releases/latest`, al abrir la ventana y como mucho una vez por día, para saber si hay una versión nueva. Es un pedido público, sin cuentas ni claves, que no manda datos de la persona, de la PC ni de los archivos: solo se identifica como `QuitaNodos3000`. Como en cualquier conexión, GitHub ve la dirección IP.
+- Sin conexión o con un error no pasa nada: la app sigue igual. El servicio de Windows no consulta nada.
 
 ## Temas que trabaja
 - **Servicio de Windows con .NET** (Worker Service y `UseWindowsService`): un `BackgroundService` que arranca un vigilante por perfil activo y los recarga cuando cambia `perfiles.json` (`src/QuitaNodos3000.Servicio`, `CoordinadorDePerfiles.cs`).
@@ -40,6 +46,7 @@ Descarga: [QuitaNodos3000-v2.0.0.zip](https://github.com/Gurizzo/Quita-nodos-300
 - **WPF moderno con [WPF-UI](https://github.com/lepoco/wpfui)**: ventana Fluent (Mica, tema claro u oscuro según Windows), tarjetas, `TreeView` con casillas, enlaces de datos con `INotifyPropertyChanged` (`src/QuitaNodos3000.App`).
 - **Permisos de Windows**: la app corre como usuario común y se vuelve a abrir con UAC solo para instalar o controlar el servicio con `sc.exe` y `ServiceController`; da permisos a la carpeta de datos compartida (`ServicioWindows.cs`).
 - **Configuración compartida en JSON** con `System.Text.Json` en `%ProgramData%`, con escritura atómica (`AlmacenConfiguracion.cs`).
+- **Consulta HTTP acotada**: `HttpClient` con tiempo y tamaño máximos, validación estricta de la respuesta y enlace armado por la app, sin usar el que viene de la red (`Actualizaciones.cs`).
 - **Pruebas unitarias con MSTest** y **CI con GitHub Actions** (compilación y pruebas en cada push y PR).
 
 ## Stack
@@ -58,6 +65,7 @@ src/
     VigilanteDePerfil.cs      vigila una carpeta (al llegar un archivo o cada N minutos)
     CoordinadorDePerfiles.cs  un vigilante por perfil activo; recarga al cambiar la configuración
     ArbolXml.cs               árbol de nodos de un XML de ejemplo, con el XPath de cada uno
+    Actualizaciones.cs        aviso de versión nueva (solo lo usa la ventana)
     Perfil.cs, AlmacenConfiguracion.cs, RutasApp.cs, Registro.cs, MigradorConfiguracionVieja.cs
   QuitaNodos3000.Servicio/    el servicio de Windows
   QuitaNodos3000.App/         la app WPF (MainWindow, ServicioWindows, Vistas)
@@ -67,7 +75,7 @@ assets/                       ícono (icono.svg, icono.ico, icono.png y el scrip
 publicar.ps1                  publica la app y el servicio juntos en dist\
 ```
 
-Datos en `C:\ProgramData\QuitaNodos3000\`: `perfiles.json` (la configuración) y `registro\actividad.log` (rota al pasar de 2 MB).
+Datos en `C:\ProgramData\QuitaNodos3000\`: `perfiles.json` (la configuración) y `registro\actividad.log` (rota al pasar de 2 MB). Aparte, `%LOCALAPPDATA%\QuitaNodos3000\actualizaciones.json` guarda, por usuario, la fecha de la última consulta de versión y la versión a la que se le dijo «Ahora no».
 
 ## Compilar y probar
 Necesita Windows y el SDK de .NET 10.
