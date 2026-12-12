@@ -18,11 +18,16 @@ public static class RutasApp
     public static string CarpetaDatos { get; private set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "QuitaNodos3000");
 
+    /// <summary>Datos propios de cada usuario de Windows, que el servicio no necesita (aviso de versión nueva).</summary>
+    public static string CarpetaUsuario { get; private set; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuitaNodos3000");
+
     /// <summary>Cambia la carpeta de datos (pruebas, o la variable QUITANODOS_DATOS).</summary>
-    public static void UsarCarpetaDatos(string carpeta) => CarpetaDatos = carpeta;
+    public static void UsarCarpetaDatos(string carpeta) => CarpetaDatos = CarpetaUsuario = carpeta;
 
     public static string ArchivoPerfiles => Path.Combine(CarpetaDatos, "perfiles.json");
     public static string CarpetaRegistro => Path.Combine(CarpetaDatos, "registro");
+    public static string ArchivoActualizaciones => Path.Combine(CarpetaUsuario, "actualizaciones.json");
     public static string ArchivoRegistro => Path.Combine(CarpetaRegistro, "actividad.log");
 
     /// <summary>Aplica QUITANODOS_DATOS si está definida (sirve para probar sin tocar ProgramData).</summary>

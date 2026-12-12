@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -20,6 +21,7 @@ public partial class MainWindow : FluentWindow, INotifyPropertyChanged
     private bool hayCambios;
     private bool ocupado;
     private string ultimaActividad = "";
+    private AvisoDeVersion? versionNueva;
 
     public MainWindow()
     {
@@ -36,6 +38,7 @@ public partial class MainWindow : FluentWindow, INotifyPropertyChanged
         temporizador.Start();
         Refrescar();
         Closing += AlCerrar;
+        Loaded += async (_, _) => await BuscarVersionNuevaAsync();
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -347,6 +350,40 @@ public partial class MainWindow : FluentWindow, INotifyPropertyChanged
             ocupado = false;
             Refrescar();
         }
+    }
+
+    // ---------- Versión nueva ----------
+
+    /// <summary>Consulta en segundo plano, como mucho una vez por día. Si no hay nada nuevo o falla, no muestra nada.</summary>
+    private async Task BuscarVersionNuevaAsync()
+    {
+        var instalada = typeof(MainWindow).Assembly.GetName().Version!;
+        versionNueva = await Task.Run(() => Actualizaciones.BuscarAsync(instalada, DateOnly.FromDateTime(DateTime.Now),
+            RutasApp.ArchivoActualizaciones, () => Actualizaciones.ConsultarAsync()));
+        if (versionNueva is null) return;
+        tituloVersion.Text = $"Hay una versión nueva: {versionNueva.Etiqueta}";
+        detalleVersion.Text = $"Tenés la v{instalada.ToString(3)}. La descarga se abre en el navegador; nada se instala solo.";
+        avisoVersion.Visibility = Visibility.Visible;
+    }
+
+    private void DescargarVersion_Click(object sender, RoutedEventArgs e)
+    {
+        if (versionNueva is null) return;
+        try
+        {
+            using var navegador = Process.Start(new ProcessStartInfo(versionNueva.Pagina) { UseShellExecute = true });
+            avisoVersion.Visibility = Visibility.Collapsed;
+        }
+        catch (Exception)
+        {
+            MostrarAviso("No se pudo abrir el navegador", $"La versión nueva está en {versionNueva.Pagina}", InfoBarSeverity.Warning);
+        }
+    }
+
+    private void AhoraNo_Click(object sender, RoutedEventArgs e)
+    {
+        if (versionNueva is not null) Actualizaciones.Descartar(versionNueva, RutasApp.ArchivoActualizaciones);
+        avisoVersion.Visibility = Visibility.Collapsed;
     }
 
     // ---------- Vista ----------
