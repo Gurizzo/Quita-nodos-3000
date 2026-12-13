@@ -1,0 +1,69 @@
+<ui:FluentWindow x:Class="QuitaNodos3000.App.AcercaDe"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="Acerca de Quita nodos 3000"
+                 Icon="pack://application:,,,/Assets/icono.ico"
+                 Width="500" SizeToContent="Height" ResizeMode="NoResize"
+                 WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round">
+    <ui:FluentWindow.Resources>
+        <Style x:Key="Secundario" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Credito" TargetType="TextBlock" BasedOn="{StaticResource Secundario}">
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <!-- Color de acento del tema: se lee bien en claro y en oscuro -->
+        <Style TargetType="Hyperlink">
+            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <StackPanel>
+        <ui:TitleBar Title="Acerca de" ShowMinimize="False" ShowMaximize="False" />
+
+        <StackPanel Margin="20,4,20,20">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Image Source="pack://application:,,,/Assets/icono.png" Width="32" Height="32" Margin="0,0,12,0" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Quita nodos 3000" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock x:Name="textoVersion" Style="{StaticResource Secundario}" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Style="{StaticResource Secundario}" Margin="0,0,0,12"
+                       Text="Quita nodos de muchos XML a la vez, con perfiles y un servicio de Windows." />
+
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                <Run Text="Hecha por Gurizzo ·" />
+                <Hyperlink NavigateUri="https://gurizzo.github.io/Portfolio/" RequestNavigate="Enlace_RequestNavigate">Portfolio</Hyperlink>
+                <Run Text="·" />
+                <Hyperlink NavigateUri="https://github.com/Gurizzo/Quita-nodos-3000" RequestNavigate="Enlace_RequestNavigate">Código en GitHub</Hyperlink>
+            </TextBlock>
+            <TextBlock Style="{StaticResource Secundario}" FontSize="12" Margin="0,0,0,16"
+                       Text="El ícono es propio." />
+
+            <TextBlock Text="Créditos" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <TextBlock Style="{StaticResource Credito}">
+                <Hyperlink NavigateUri="https://github.com/lepoco/wpfui" RequestNavigate="Enlace_RequestNavigate">WPF-UI</Hyperlink>
+                <Run Text="— diseño de la ventana. Leszek Pomianowski y colaboradores (lepo.co). Licencia MIT." />
+            </TextBlock>
+            <TextBlock Style="{StaticResource Credito}">
+                <Hyperlink NavigateUri="https://github.com/microsoft/fluentui-system-icons" RequestNavigate="Enlace_RequestNavigate">Fluent UI System Icons</Hyperlink>
+                <Run Text="— íconos de los botones, incluidos en WPF-UI. Microsoft. Licencia MIT." />
+            </TextBlock>
+            <TextBlock Style="{StaticResource Credito}" Margin="0,0,0,16">
+                <Hyperlink NavigateUri="https://github.com/dotnet/runtime" RequestNavigate="Enlace_RequestNavigate">.NET</Hyperlink>
+                <Run Text="— entorno de ejecución, Windows Services y ServiceController. Microsoft y .NET Foundation. Licencia MIT." />
+            </TextBlock>
+
+            <ui:Button Content="Cerrar" HorizontalAlignment="Right" Appearance="Primary" IsCancel="True" IsDefault="True"
+                       Click="Cerrar_Click" />
+        </StackPanel>
+    </StackPanel>
+</ui:FluentWindow>
