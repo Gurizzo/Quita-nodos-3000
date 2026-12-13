@@ -21,12 +21,12 @@ Con XML inventados (nada de datos reales) y carpetas de prueba fuera del repo:
 ## Estructura
 - `src/QuitaNodos3000.Nucleo` (net10.0): `QuitadorDeNodos` (quitar nodos, carga XML segura, escritura atómica), `ProcesadorDePerfil` (carpeta completa o solo pendientes), `VigilanteDePerfil` (FileSystemWatcher con espera/reintentos, o temporizador; barrido inicial), `CoordinadorDePerfiles` (un vigilante por perfil activo, recarga `perfiles.json` cada 2 s si cambió), `ArbolXml`, `Perfil`, `AlmacenConfiguracion` (JSON), `RutasApp`, `Registro` (archivo rotativo), `Actualizaciones` (aviso de versión nueva), `MigradorConfiguracionVieja`.
 - `src/QuitaNodos3000.Servicio` (Worker, `UseWindowsService`, nombre `QuitaNodos3000`, LocalSystem). `--una-vez` procesa lo pendiente y sale.
-- `src/QuitaNodos3000.App` (WPF + WPF-UI): `MainWindow`, `Vistas.cs` (PerfilVista, NodoVista), `ServicioWindows.cs` (instalar/controlar el servicio).
+- `src/QuitaNodos3000.App` (WPF + WPF-UI): `MainWindow`, `AcercaDe` (versión del ensamblado, autor, enlaces y créditos: tiene que coincidir con el «Stack» del README), `Vistas.cs` (PerfilVista, NodoVista), `ServicioWindows.cs` (instalar/controlar el servicio).
 - `tests/QuitaNodos3000.Pruebas` (MSTest, sin paralelismo porque `RutasApp` es estático).
 - `assets/`: `icono.svg` y `generar-icono.py`, que genera `icono.ico` e `icono.png`.
 
 ## Decisiones
-- La rama `codigo-sin-ia-legacy` guarda el código original de 2022, hecho sin IA (commit 498f812). No se toca; el README la enlaza. El Release borrador `v1.0.0` es la ventana de 2022 con la compilación arreglada; la v2 va a salir como `v2.0.0`.
+- La rama `codigo-sin-ia-legacy` guarda el código original de 2022, hecho sin IA (commit 498f812). No se toca; el README la enlaza. El Release borrador `v1.0.0` es la ventana de 2022 con la compilación arreglada; la v2 salió como Release `v2.0.0` (11/12/2026), con el `.zip` autocontenido.
 - Un solo servicio para todos los perfiles (no uno por carpeta). Modo principal «al llegar un archivo»; «cada N minutos» como respaldo.
 - La app corre como usuario común (`asInvoker`) y se vuelve a abrir a sí misma con UAC (`--servicio <accion> --resultado <archivo>`) solo para instalar/desinstalar/iniciar/detener. Al instalar da permiso de modificación a Usuarios autenticados sobre `C:\ProgramData\QuitaNodos3000`, para que app y servicio escriban la configuración y el registro.
 - El resultado conserva el nombre de entrada (la v1 usaba GUID): así el barrido sabe qué está pendiente (no hay resultado o la entrada es más nueva).
@@ -36,6 +36,5 @@ Con XML inventados (nada de datos reales) y carpetas de prueba fuera del repo:
 - `publicar.ps1` se guarda en UTF-8 con BOM para que Windows PowerShell 5.1 lea bien los acentos.
 
 ## Pendientes
-- Publicar el Release `v2.0.0` con el `.zip` autocontenido (lo decide el dueño del repo).
 - Elegir la cuenta del servicio (hoy LocalSystem) para carpetas de red con usuario.
 - Subcarpetas de entrada (hoy solo el primer nivel).

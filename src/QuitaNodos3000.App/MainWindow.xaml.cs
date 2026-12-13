@@ -386,6 +386,8 @@ public partial class MainWindow : FluentWindow, INotifyPropertyChanged
         avisoVersion.Visibility = Visibility.Collapsed;
     }
 
+    private void AcercaDe_Click(object sender, RoutedEventArgs e) => new AcercaDe { Owner = this }.ShowDialog();
+
     // ---------- Vista ----------
 
     private void Refrescar()

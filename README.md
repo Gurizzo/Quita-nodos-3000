@@ -33,6 +33,8 @@ Descarga: [QuitaNodos3000-v2.0.0.zip](https://github.com/Gurizzo/Quita-nodos-300
 - **Migración**: si junto al `.exe` está el `configuracion.xml` de la versión 1, se convierte en un primer perfil (desactivado, para revisarlo).
 - **Aviso de versión nueva** (en las versiones posteriores a la 2.0.0): si hay un Release más nuevo, la ventana muestra un aviso con **Descargar** (abre la página del Release en el navegador) y **Ahora no** (no vuelve a avisar de esa versión). Nunca descarga ni instala nada sola.
 
+- **Acerca de** (abajo a la izquierda): versión, autor, enlaces al portfolio y al repo, y los créditos de lo que es de terceros.
+
 ## Privacidad
 - Los XML, las carpetas y los perfiles no salen de la PC.
 - Lo único que la app consulta por Internet es `https://api.github.com/repos/Gurizzo/Quita-nodos-3000/releases/latest`, al abrir la ventana y como mucho una vez por día, para saber si hay una versión nueva. Es un pedido público, sin cuentas ni claves, que no manda datos de la persona, de la PC ni de los archivos: solo se identifica como `QuitaNodos3000`. Como en cualquier conexión, GitHub ve la dirección IP.
@@ -50,10 +52,11 @@ Descarga: [QuitaNodos3000-v2.0.0.zip](https://github.com/Gurizzo/Quita-nodos-300
 - **Pruebas unitarias con MSTest** y **CI con GitHub Actions** (compilación y pruebas en cada push y PR).
 
 ## Stack
-- C# y .NET 10: app WPF (`net10.0-windows`), servicio Worker (`net10.0-windows`) y librería compartida (`net10.0`).
-- [WPF-UI](https://github.com/lepoco/wpfui) 4.3 (MIT) para el diseño.
+- C# y [.NET](https://github.com/dotnet/runtime) 10 (MIT, Microsoft): app WPF (`net10.0-windows`), servicio Worker (`net10.0-windows`) y librería compartida (`net10.0`).
+- [WPF-UI](https://github.com/lepoco/wpfui) 4.3 (MIT, Leszek Pomianowski y colaboradores) para el diseño. Trae los íconos [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, Microsoft).
 - `Microsoft.Extensions.Hosting.WindowsServices` y `System.ServiceProcess.ServiceController` (MIT, de Microsoft).
-- MSTest 4 para las pruebas.
+- MSTest 4 para las pruebas (no va dentro de la app).
+- El ícono de la app es propio (`assets/icono.svg`).
 
 ## Estructura
 ```
