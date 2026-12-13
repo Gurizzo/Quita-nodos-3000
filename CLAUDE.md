@@ -21,7 +21,7 @@ Con XML inventados (nada de datos reales) y carpetas de prueba fuera del repo:
 ## Estructura
 - `src/QuitaNodos3000.Nucleo` (net10.0): `QuitadorDeNodos` (quitar nodos, carga XML segura, escritura atómica), `ProcesadorDePerfil` (carpeta completa o solo pendientes), `VigilanteDePerfil` (FileSystemWatcher con espera/reintentos, o temporizador; barrido inicial), `CoordinadorDePerfiles` (un vigilante por perfil activo, recarga `perfiles.json` cada 2 s si cambió), `ArbolXml`, `Perfil`, `AlmacenConfiguracion` (JSON), `RutasApp`, `Registro` (archivo rotativo), `Actualizaciones` (aviso de versión nueva), `MigradorConfiguracionVieja`.
 - `src/QuitaNodos3000.Servicio` (Worker, `UseWindowsService`, nombre `QuitaNodos3000`, LocalSystem). `--una-vez` procesa lo pendiente y sale.
-- `src/QuitaNodos3000.App` (WPF + WPF-UI): `MainWindow`, `AcercaDe` (versión del ensamblado, autor, enlaces y créditos: tiene que coincidir con el «Stack» del README), `Vistas.cs` (PerfilVista, NodoVista), `ServicioWindows.cs` (instalar/controlar el servicio).
+- `src/QuitaNodos3000.App` (WPF + WPF-UI): `MainWindow`, `AcercaDe` (versión del ensamblado, autor, enlaces y créditos: tiene que coincidir con el «Stack» del README y con `THIRD-PARTY-NOTICES.txt`, que `publicar.ps1` copia al zip), `Vistas.cs` (PerfilVista, NodoVista), `ServicioWindows.cs` (instalar/controlar el servicio).
 - `tests/QuitaNodos3000.Pruebas` (MSTest, sin paralelismo porque `RutasApp` es estático).
 - `assets/`: `icono.svg` y `generar-icono.py`, que genera `icono.ico` e `icono.png`.
 

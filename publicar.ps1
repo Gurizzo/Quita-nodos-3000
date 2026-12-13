@@ -28,7 +28,7 @@ dotnet publish (Join-Path $PSScriptRoot 'src\QuitaNodos3000.Servicio\QuitaNodos3
     -c Release -r win-x64 --self-contained $valorAutocontenido -o (Join-Path $Salida 'servicio')
 if ($LASTEXITCODE -ne 0) { throw 'Falló la publicación del servicio' }
 
-Copy-Item (Join-Path $PSScriptRoot 'README.md') $Salida -Force
+Copy-Item (Join-Path $PSScriptRoot 'README.md'), (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.txt') $Salida -Force
 
 if ($Zip) {
     $version = ([xml](Get-Content (Join-Path $PSScriptRoot 'src\QuitaNodos3000.App\QuitaNodos3000.App.csproj'))).Project.PropertyGroup.Version

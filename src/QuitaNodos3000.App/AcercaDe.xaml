@@ -59,7 +59,7 @@
             </TextBlock>
             <TextBlock Style="{StaticResource Credito}" Margin="0,0,0,16">
                 <Hyperlink NavigateUri="https://github.com/dotnet/runtime" RequestNavigate="Enlace_RequestNavigate">.NET</Hyperlink>
-                <Run Text="— entorno de ejecución, Windows Services y ServiceController. Microsoft. Licencia MIT." />
+                <Run Text="— entorno de ejecución, Windows Services y ServiceController. Microsoft y .NET Foundation. Licencia MIT." />
             </TextBlock>
 
             <ui:Button Content="Cerrar" HorizontalAlignment="Right" Appearance="Primary" IsCancel="True" IsDefault="True"

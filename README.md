@@ -52,11 +52,12 @@ Descarga: [QuitaNodos3000-v2.0.0.zip](https://github.com/Gurizzo/Quita-nodos-300
 - **Pruebas unitarias con MSTest** y **CI con GitHub Actions** (compilación y pruebas en cada push y PR).
 
 ## Stack
-- C# y [.NET](https://github.com/dotnet/runtime) 10 (MIT, Microsoft): app WPF (`net10.0-windows`), servicio Worker (`net10.0-windows`) y librería compartida (`net10.0`).
+- C# y [.NET](https://github.com/dotnet/runtime) 10 (MIT, Microsoft y .NET Foundation): app WPF (`net10.0-windows`), servicio Worker (`net10.0-windows`) y librería compartida (`net10.0`).
 - [WPF-UI](https://github.com/lepoco/wpfui) 4.3 (MIT, Leszek Pomianowski y colaboradores) para el diseño. Trae los íconos [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT, Microsoft).
 - `Microsoft.Extensions.Hosting.WindowsServices` y `System.ServiceProcess.ServiceController` (MIT, de Microsoft).
 - MSTest 4 para las pruebas (no va dentro de la app).
 - El ícono de la app es propio (`assets/icono.svg`).
+- Los avisos de licencia de terceros van en [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt), que también se copia al `.zip` del Release.
 
 ## Estructura
 ```
